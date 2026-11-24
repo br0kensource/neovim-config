@@ -1,5 +1,5 @@
 -- ========================================================================== --
---                                 SETTINGS                                   -- TODO: Debugging plugin, terminal integration plugin
+--                                 SETTINGS                                   -- TODO: Terminal integration plugin
 -- ========================================================================== --
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "

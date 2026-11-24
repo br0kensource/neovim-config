@@ -90,7 +90,15 @@ return {
           },
         },
         jsonls = {},
-        clangd = {},
+        clangd = {
+          cmd = {
+            "clangd",
+            "--background-index",          -- Index the whole project in the background
+            "--clang-tidy",                -- Run clang-tidy checks (configure via .clang-tidy)
+            "--header-insertion=iwyu",     -- Auto-insert #includes on completion
+            "--completion-style=detailed", -- Show each overload separately
+          },
+        },
         sqls = {},
         emmet_ls = {
           filetypes = { "html", "typescriptreact", "javascriptreact", "css", "sass", "scss", "less", "svelte" },
@@ -153,6 +161,12 @@ return {
           map("n", "gI", vim.lsp.buf.implementation, "LSP: Go To Implementation")
           map("n", "<leader>rn", vim.lsp.buf.rename, "LSP: Rename Symbol")
           map("n", "<leader>ca", vim.lsp.buf.code_action, "LSP: Code Action")
+
+          -- C/C++: jump between header and source (e.g. foo.h <-> foo.cpp)
+          local client = vim.lsp.get_client_by_id(args.data.client_id)
+          if client and client.name == "clangd" then
+            map("n", "<leader>ch", "<cmd>LspClangdSwitchSourceHeader<CR>", "C++: Switch Header/Source")
+          end
         end,
       })
     end,
