@@ -19,6 +19,7 @@ return {
       "theHamsta/nvim-dap-virtual-text",
       "williamboman/mason.nvim",
       "jay-babu/mason-nvim-dap.nvim",
+      "stevearc/overseer.nvim",
     },
 
     keys = {
@@ -53,6 +54,9 @@ return {
       -- ---------------------------------------------------------------------- --
       dapui.setup()
       require("nvim-dap-virtual-text").setup({})
+
+      -- Run "preLaunchTask"/"postDebugTask" from launch.json via overseer
+      require("overseer").enable_dap()
 
       -- Open the UI when a session starts, close it when the program ends
       dap.listeners.before.attach.dapui_config = function() dapui.open() end
